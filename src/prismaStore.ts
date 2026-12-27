@@ -19,8 +19,8 @@ export class PrismaStore implements Store {
     this.prisma = new PrismaClient();
     const existing = await this.prisma.match.findUnique({ where: { id: 'demo' } });
     if (!existing) {
-      const m = freshMatch();
-      await this.prisma.match.create({ data: m });
+      const { status: _s, ...data } = freshMatch();
+      await this.prisma.match.create({ data });
     }
   }
 
