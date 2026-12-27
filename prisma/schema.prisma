@@ -1,0 +1,66 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model User {
+  id String @id
+  email String @unique
+  name String
+  role String @default("fan")
+  passwordHash String
+  createdAt DateTime @default(now())
+}
+model Match {
+  id String @id
+  name String
+  homeTeam String
+  awayTeam String
+  cycle Int @default(1)
+  innings Int @default(1)
+  target Int?
+  lastSeq Int @default(0)
+}
+model Ball {
+  id Int @id @default(autoincrement())
+  seq Int
+  matchId String
+  cycle Int
+  innings Int
+  over Int
+  ballInOver Int
+  isLegal Boolean
+  batter String
+  bowler String
+  batterRuns Int
+  extraRuns Int
+  extraType String?
+  totalRuns Int
+  isWicket Boolean
+  wicketType String?
+  commentary String?
+  commentarySource String?
+  createdAt DateTime @default(now())
+  @@unique([matchId, seq])
+  @@index([matchId, cycle])
+}
+model Prediction {
+  id String @id
+  userId String
+  matchId String
+  cycle Int
+  innings Int
+  over Int
+  bucket String
+  awardedPoints Int?
+  status String @default("pending")
+  createdAt DateTime @default(now())
+  @@unique([userId, matchId, cycle, innings, over])
+}
+model ChatMessage {
+  id String @id
+  matchId String
+  userId String
+  userName String
+  text String
+  createdAt DateTime @default(now())
+  @@index([matchId, createdAt])
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url><url><loc>/live</loc></url><url><loc>/match/demo</loc></url>
+  <url><loc>/schedule</loc></url><url><loc>/results</loc></url><url><loc>/news</loc></url>
+  <url><loc>/series</loc></url><url><loc>/teams</loc></url><url><loc>/players</loc></url>
+  <url><loc>/rankings</loc></url><url><loc>/videos</loc></url><url><loc>/points</loc></url>
+  <url><loc>/fantasy</loc></url><url><loc>/predictions</loc></url><url><loc>/fanzone</loc></url>
+  <url><loc>/ask</loc></url>
+</urlset>
