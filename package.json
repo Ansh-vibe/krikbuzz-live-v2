@@ -18,7 +18,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "smoke": "node scripts/smoke.mjs",
-    "build:vercel": "DATABASE_URL=${DATABASE_URL:-postgresql://u:p@localhost:5432/krikbuzz} npx prisma generate && vite build --config vite.config.ts"
+    "build:vercel": "if [ -n \"$DATABASE_URL\" ]; then npx prisma generate; fi && vite build --config vite.config.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
