@@ -25,7 +25,7 @@ export function ScoreCard({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
       <p className="font-semibold mt-5" style={{ color: 'var(--green-dark)' }}>{sb.battingTeam} batting</p>
-      <p className="font-bold leading-tight" style={{ fontSize: compact ? '2.6rem' : '3.6rem' }}>
+      <p className="score-xl" style={{ fontSize: compact ? '3rem' : '4.6rem' }}>
         {sb.runs}<span className="muted font-semibold">/{sb.wickets}</span>
         <span className="muted font-medium text-lg ml-3">({sb.overs} overs)</span>
       </p>
@@ -36,14 +36,14 @@ export function ScoreCard({ compact = false }: { compact?: boolean }) {
           ...(sb.target !== null ? [['Target', String(sb.target)], ['Required rate', fmtRate(sb.requiredRunRate)], ['Runs needed', String(runsNeeded)]] : []),
           ['Status', snapshot.status],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-2xl border p-3.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-soft)' }}>
+          <div key={k} className="border-t-2 pt-3" style={{ borderColor: 'var(--border)' }}>
             <dt className="text-[11px] uppercase tracking-widest muted font-semibold">{k}</dt>
-            <dd className="text-xl font-bold mt-1 capitalize">{v}</dd>
+            <dd className="display text-2xl font-bold mt-1 capitalize">{v}</dd>
           </div>
         ))}
       </dl>
       {sb.innings1 && (
-        <p className="rounded-2xl px-4 py-3 mb-4" style={{ background: 'var(--lime-soft)' }}>
+        <p className="px-4 py-3 mb-4 border-l-4" style={{ background: 'var(--lime-soft)', borderColor: 'var(--lime)' }}>
           First innings: <strong>{sb.innings1.runs}/{sb.innings1.wickets}</strong> ({sb.innings1.overs} overs)
         </p>
       )}

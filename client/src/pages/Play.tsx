@@ -93,7 +93,7 @@ export function Fantasy() {
             </span>
           </div>
           <div className="h-3 rounded-full overflow-hidden mb-4" style={{ background: 'var(--sky-soft)' }}>
-            <div className="h-full transition-all" style={{ width: `${Math.min(100, spent)}%`, background: 'linear-gradient(90deg, var(--green), var(--lime))' }} />
+            <div className="h-full transition-all" style={{ width: `${Math.min(100, spent)}%`, background: 'var(--lime)' }} />
           </div>
           <p className="muted text-sm mb-4">
             {Object.entries(ROLE_LIMITS).map(([role, [min, max]]) => `${role} ${roleCounts[role] ?? 0}/${min}–${max}`).join(' · ')}

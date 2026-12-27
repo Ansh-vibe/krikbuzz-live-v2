@@ -5,6 +5,7 @@ import { AskPanel, ChatPanel, FeedList, LeaderboardPanel, PredictionPanel, Score
 import { Manhattan, WagonWheel, WinProbability, Worm, deriveInnings } from '../components/Charts';
 import { DemoBadge, EmptyState, PageHead, ShareButton } from '../components/ui';
 import { DEMO_FIXTURES, teamById } from '../data/demo';
+import { PHOTOS } from '../data/photos';
 import { ballClass, ballLabel, fmtRate } from '../lib/types';
 
 export function LiveScores() {
@@ -27,10 +28,10 @@ export function LiveScores() {
       </div>
       <div className="grid gap-5">
         {showLive && snapshot && sb && (
-          <section className="card grid gap-3 justify-items-start" style={{ background: 'var(--lime-soft)' }} aria-label="Live demo match">
+          <section className="card grid gap-3 justify-items-start" style={{ borderTop: '3px solid var(--red)' }} aria-label="Live demo match">
             <span className="live-badge"><span className="live-dot" /> Live demo match</span>
             <h2 className="text-2xl font-semibold">{snapshot.homeTeam} vs {snapshot.awayTeam}</h2>
-            <p className="text-xl font-bold">{sb.battingTeam} {sb.runs}/{sb.wickets}
+            <p className="score-xl text-4xl">{sb.battingTeam} {sb.runs}/{sb.wickets}
               <span className="muted text-sm font-medium"> ({sb.overs} overs · RR {fmtRate(sb.runRate)}{sb.target !== null && <> · Target {sb.target}</>})</span></p>
             <div className="flex gap-3 flex-wrap">
               <Link className="btn btn-primary" to="/match/demo">Match centre</Link>
@@ -77,35 +78,48 @@ export default function MatchCentre() {
   const last6 = feed.slice(0, 6).reverse();
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 [&>*]:min-w-0">
       {/* Sticky live score header */}
-      <div className="sticky top-[132px] lg:top-[150px] z-30 rounded-3xl px-5 py-3.5 flex items-center gap-3 flex-wrap shadow-xl"
-        style={{ background: 'var(--navy)', color: '#fff' }} aria-label="Sticky live score">
+      <div className="sticky top-[104px] lg:top-[146px] z-30 px-5 py-3.5 flex items-center gap-3 flex-wrap shadow-xl"
+        style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 10 }} aria-label="Sticky live score">
         <span className="live-badge"><span className="live-dot" /> Live</span>
         <strong>{sb.battingTeam}</strong>
-        <span className="text-xl font-bold" style={{ color: 'var(--yellow)' }}>{sb.runs}/{sb.wickets}</span>
+        <span className="score-xl text-3xl" style={{ color: 'var(--lime)' }}>{sb.runs}/{sb.wickets}</span>
         <span className="opacity-80 text-sm">({sb.overs} ov) · RR {fmtRate(sb.runRate)}{sb.target !== null && <> · Need {Math.max(0, sb.target - sb.runs)} off {Math.max(0, 120 - sb.legalBalls)}</>}</span>
-        <span className="ml-auto flex items-center gap-1.5" aria-label="Last 6 balls">
+        <span className="ml-auto hidden sm:flex items-center gap-1.5" aria-label="Last 6 balls">
           {last6.map((b) => <span key={b.seq} className={ballClass(b)} title={`Over ${b.over}.${b.ballInOver}`}>{ballLabel(b)}</span>)}
         </span>
       </div>
 
-      <div className="flex items-end justify-between gap-4 flex-wrap">
-        <div>
-          <p className="eyebrow">Match centre · Simulated demo <DemoBadge text="Demo match" /></p>
-          <h1 className="text-3xl md:text-4xl font-bold mt-2">{snapshot.homeTeam} vs {snapshot.awayTeam}</h1>
-          <p className="muted mt-1">
-            {transport === 'websocket' ? 'Streaming over WebSocket' : transport === 'polling' ? 'Updating by polling (serverless mode)' : 'Connecting…'}
-            {lastUpdated && <> · last updated {lastUpdated.toLocaleTimeString()}</>} · ball #{snapshot.lastSeq}
-          </p>
+      <div className="relative overflow-hidden" style={{ borderRadius: 12 }}>
+        <img src={PHOTOS.stadiumNight} alt="Cricket stadium under floodlights" className="photo absolute inset-0" />
+        <div className="photo-shade" />
+        <div className="relative p-6 md:p-9 flex items-end justify-between gap-4 flex-wrap" style={{ color: '#f5f7fa', minHeight: 300 }}>
+          <div>
+            <p className="flex items-center gap-2.5 flex-wrap">
+              <span className="live-badge"><span className="live-dot" /> Live</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-[.18em]" style={{ color: '#b7f34a' }}>Match centre · Simulated demo</span>
+              <DemoBadge text="Demo match" />
+            </p>
+            <h1 className="display text-4xl md:text-6xl font-bold leading-[1.02] mt-3">{snapshot.homeTeam}<br />vs {snapshot.awayTeam}</h1>
+            <p className="score-xl text-5xl md:text-6xl mt-4">{sb.runs}/{sb.wickets}
+              <span className="block sm:inline text-lg font-medium sm:ml-3 mt-1 sm:mt-0" style={{ color: '#cbd5e1' }}>({sb.overs} overs) · {sb.battingTeam} batting</span></p>
+            <p className="mt-3 text-sm font-medium" style={{ color: '#94a3b8' }}>
+              {transport === 'websocket' ? 'Streaming over WebSocket' : transport === 'polling' ? 'Updating by polling (serverless mode)' : 'Connecting…'}
+              {lastUpdated && <> · last updated {lastUpdated.toLocaleTimeString()}</>} · ball #{snapshot.lastSeq}
+            </p>
+          </div>
+          <ShareButton label="Match" />
         </div>
-        <ShareButton label="Match" />
       </div>
 
-      <div className="flex gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Match centre tabs">
+      <div className="flex gap-6 overflow-x-auto no-scrollbar border-b" style={{ borderColor: 'var(--border)' }} role="tablist" aria-label="Match centre tabs">
         {TABS.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={tab === t ? 'filter-chip filter-on' : 'filter-chip'}>{t}</button>
+            className="whitespace-nowrap text-sm font-semibold uppercase tracking-wide py-3 border-b-2 -mb-px bg-transparent cursor-pointer"
+            style={tab === t
+              ? { color: 'var(--text)', borderColor: 'var(--lime)' }
+              : { color: 'var(--muted)', borderColor: 'transparent' }}>{t}</button>
         ))}
       </div>
 

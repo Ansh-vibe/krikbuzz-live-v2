@@ -57,7 +57,7 @@ function Shell() {
           <WifiOff size={18} /> You appear to be offline. Showing the last saved scorecard — live updates resume automatically when you reconnect.
         </p>
       )}
-      <main id="main" className="w-full max-w-7xl mx-auto px-4 py-7 pb-16 flex-1">
+      <main id="main" className="w-full max-w-7xl mx-auto px-4 py-8 pb-20 flex-1">
         {loading && !snapshot ? <SkeletonCard /> : !snapshot && loadError ? (
           <EmptyState title="Match unavailable" text={loadError}
             action={<button type="button" className="btn btn-primary" onClick={() => void reload()}>Retry</button>} />
@@ -101,20 +101,42 @@ function Shell() {
       </main>
 
       <footer className="border-t mt-8" style={{ borderColor: 'var(--border)', background: 'var(--bg-soft)' }}>
-        <div className="max-w-7xl mx-auto px-4 pt-10 pb-28 lg:pb-10 grid md:grid-cols-[1fr_1.6fr] gap-8">
-          <div>
-            <p className="font-bold text-lg">Krikbuzz <span style={{ color: 'var(--green)' }}>Live</span></p>
-            <p className="muted mt-2 max-w-sm">Every ball. Every run. Every moment.
-              Simulated demo match and labelled demo datasets — real engineering, honest data.</p>
-            <p className="muted text-sm mt-3">Original branding. Not affiliated with any cricket board or broadcaster.</p>
+        <div className="max-w-7xl mx-auto px-4 pt-12 pb-28 lg:pb-12">
+          <p className="display font-bold leading-none" style={{ fontSize: 'clamp(2.6rem, 7vw, 5rem)' }}>
+            KRIKBUZZ<span style={{ color: 'var(--lime)' }}>.</span>
+            <span className="align-top text-sm font-extrabold uppercase tracking-[.22em] ml-2" style={{ color: 'var(--red)' }}>Live</span>
+          </p>
+          <p className="muted mt-3 max-w-xl">Every ball. Every run. Every moment. Simulated demo match and labelled demo datasets — real engineering, honest data. Original branding; not affiliated with any cricket board or broadcaster.</p>
+          <div className="grid sm:grid-cols-3 gap-8 mt-10">
+            <nav aria-label="Cricket">
+              <h2 className="text-xs font-extrabold uppercase tracking-[.18em] mb-3" style={{ color: 'var(--muted)' }}>Cricket</h2>
+              <ul className="grid gap-2">
+                {NAV.slice(0, 6).map((n) => (
+                  <li key={n.to}><Link to={n.to} className="no-underline font-medium" style={{ color: 'var(--text)' }}>{n.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Explore">
+              <h2 className="text-xs font-extrabold uppercase tracking-[.18em] mb-3" style={{ color: 'var(--muted)' }}>Explore</h2>
+              <ul className="grid gap-2">
+                {NAV.slice(6).map((n) => (
+                  <li key={n.to}><Link to={n.to} className="no-underline font-medium" style={{ color: 'var(--text)' }}>{n.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Company">
+              <h2 className="text-xs font-extrabold uppercase tracking-[.18em] mb-3" style={{ color: 'var(--muted)' }}>Krikbuzz Live</h2>
+              <ul className="grid gap-2">
+                <li><Link to="/about" className="no-underline font-medium" style={{ color: 'var(--text)' }}>About & editorial policy</Link></li>
+                <li><Link to="/about" className="no-underline font-medium" style={{ color: 'var(--text)' }}>Privacy & terms</Link></li>
+                <li><Link to="/admin" className="no-underline font-medium" style={{ color: 'var(--text)' }}>Admin</Link></li>
+                <li><a href="https://github.com/Ansh-vibe/krikbuzz-live-v2" target="_blank" rel="noreferrer" className="no-underline font-medium" style={{ color: 'var(--text)' }}>GitHub repository</a></li>
+              </ul>
+            </nav>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2.5 content-start" aria-label="All pages">
-            {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="no-underline font-medium" style={{ color: 'var(--muted)' }}>{n.label}</Link>
-            ))}
-            <Link to="/about" className="no-underline font-medium" style={{ color: 'var(--muted)' }}>About</Link>
-            <Link to="/admin" className="no-underline font-medium" style={{ color: 'var(--muted)' }}>Admin</Link>
-          </nav>
+          <p className="muted text-sm mt-10 pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
+            © 2026 Krikbuzz Live. Demo content is fictional and labelled; photography via Unsplash.
+          </p>
         </div>
       </footer>
 

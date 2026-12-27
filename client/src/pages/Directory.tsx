@@ -7,6 +7,7 @@ import {
   DEMO_FIXTURES, DEMO_NEWS, DEMO_PLAYERS, DEMO_POINTS, DEMO_TEAMS, DEMO_VIDEOS,
   demoRankings, playerById, squadOf, teamById,
 } from '../data/demo';
+import { PHOTOS, photoFor } from '../data/photos';
 import type { RankFormat, RankKind } from '../data/demo';
 import { initials } from '../lib/types';
 
@@ -134,13 +135,18 @@ export function Players() {
         <EmptyState title="No players found" text="Try a different search or filter."
           action={<button type="button" className="btn btn-primary" onClick={() => { setQuery(''); setRole('All'); setTeam('All'); }}>Clear filters</button>} />
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid md:grid-cols-2 gap-x-12">
           {items.map((p) => (
-            <article key={p.id} className="card !p-5 grid gap-1.5 justify-items-center text-center content-start hover:-translate-y-1 transition-transform">
+            <article key={p.id} className="rule-row flex items-center gap-4">
               <span className="avatar avatar-lg" aria-hidden="true">{initials(p.name)}</span>
-              <strong><Link className="title-link" to={`/player/${p.id}`}>{p.name}</Link></strong>
-              <span className="muted text-sm">{teamById(p.teamId)?.name} · {p.role}</span>
-              <span className="font-bold" style={{ color: 'var(--green-dark)' }}>{p.credits.toFixed(1)} credits</span>
+              <span className="flex-1 min-w-0">
+                <strong className="display text-lg block truncate"><Link className="title-link" to={`/player/${p.id}`}>{p.name}</Link></strong>
+                <span className="muted text-sm">{teamById(p.teamId)?.name} · {p.role}</span>
+              </span>
+              <span className="text-right">
+                <strong className="display text-lg block" style={{ color: 'var(--green)' }}>{p.credits.toFixed(1)}</strong>
+                <span className="muted text-[11px] uppercase tracking-widest">credits</span>
+              </span>
               <StarButton active={favPlayers.includes(p.id)} label={p.name} onClick={() => toggleFav('players', p.id, p.name)} />
             </article>
           ))}
@@ -159,12 +165,15 @@ export function PlayerProfile() {
   const team = teamById(p.teamId);
   return (
     <div className="grid gap-6">
-      <section className="card flex gap-5 items-center flex-wrap">
-        <span className="avatar avatar-xl" aria-hidden="true">{initials(p.name)}</span>
+      <section className="relative overflow-hidden" style={{ borderRadius: 12 }}>
+        <img src={PHOTOS.batsmanCut} alt="" className="photo absolute inset-0" />
+        <div className="photo-shade" />
+        <div className="relative p-6 md:p-9 flex gap-5 items-end flex-wrap" style={{ color: '#f5f7fa', minHeight: 320 }}>
+        <span className="avatar avatar-xl" aria-hidden="true" style={{ background: '#b7f34a', color: '#131a05' }}>{initials(p.name)}</span>
         <div className="min-w-0">
-          <p className="eyebrow">{p.role} <DemoBadge /></p>
-          <h1 className="text-3xl md:text-4xl font-bold mt-1">{p.name}</h1>
-          <p className="muted mt-1">
+          <p className="flex items-center gap-2.5"><span className="text-[11px] font-extrabold uppercase tracking-[.18em]" style={{ color: '#b7f34a' }}>{p.role}</span> <DemoBadge /></p>
+          <h1 className="display text-4xl md:text-6xl font-bold mt-1">{p.name}</h1>
+          <p className="mt-1" style={{ color: '#cbd5e1' }}>
             <Link className="title-link" to={`/team/${p.teamId}`}>{team?.name}</Link>
             {' '}· Age {p.age} · {p.battingStyle} · {p.bowlingStyle}
           </p>
@@ -175,6 +184,7 @@ export function PlayerProfile() {
             <ShareButton label="Profile" />
             <Link className="btn btn-primary" to="/fantasy">Pick in Fantasy XI</Link>
           </div>
+        </div>
         </div>
       </section>
       <section className="card" aria-label="Career statistics">
@@ -268,20 +278,22 @@ export function Videos() {
             className={cat === c ? 'filter-chip filter-on' : 'filter-chip'}>{c}</button>
         ))}
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {items.map((v) => (
-          <article key={v.id} className="card !p-5 grid gap-3 content-start">
-            <button type="button" className="news-thumb !h-40 w-full text-left relative"
-              style={{ background: `linear-gradient(135deg, hsl(${v.hue} 65% 30%), hsl(${(v.hue + 60) % 360} 70% 50%))` }}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+        {items.map((v, i) => (
+          <article key={v.id}>
+            <button type="button" className="photo-frame block w-full text-left relative"
+              style={{ height: 200 }}
               aria-label={`Play demo video: ${v.title}`}
               onClick={() => toast('Demo card — no video is embedded. Licensed highlights would play here.')}>
-              <span className="absolute inset-0 grid place-items-center">
-                <span className="rounded-full p-3.5" style={{ background: 'rgba(255,255,255,.92)', color: '#0b1f3a' }}><Play size={22} /></span>
+              <img src={photoFor(i + 2, 900)} alt="" className="photo" loading="lazy" />
+              <span className="photo-shade" />
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 text-sm font-bold" style={{ color: '#f5f7fa' }}>
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full" style={{ background: '#b7f34a', color: '#131a05' }}><Play size={18} fill="currentColor" /></span>
+                {v.duration} · Demo
               </span>
-              <span className="relative">{v.duration} · Demo</span>
             </button>
-            <p className="flex gap-2 items-center"><span className="chip-tag">{v.category}</span><DemoBadge text="Demo card" /></p>
-            <h2 className="font-semibold leading-snug">{v.title}</h2>
+            <p className="flex gap-2 items-center mt-4"><span className="chip-tag">{v.category}</span><DemoBadge text="Demo card" /></p>
+            <h2 className="display text-lg font-bold leading-snug mt-2">{v.title}</h2>
           </article>
         ))}
       </div>

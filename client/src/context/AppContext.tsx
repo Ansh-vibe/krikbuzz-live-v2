@@ -64,7 +64,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState(navigator.onLine);
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('kb_token'));
   const [user, setUser] = useState<User | null>(() => load<User | null>('kb_user', null));
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => load('kb_theme', 'light'));
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => load('kb_theme', 'dark'));
   const [favTeams, setFavTeams] = useState<string[]>(() => load('kb_fav_teams', []));
   const [favPlayers, setFavPlayers] = useState<string[]>(() => load('kb_fav_players', []));
   const [favMatches, setFavMatches] = useState<string[]>(() => load('kb_fav_matches', []));
@@ -78,7 +78,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const toast = useCallback((text: string) => {
     const id = Date.now() + Math.random();
-    setToasts((t) => [...t.slice(-2), { id, text }]);
+    setToasts([{ id, text }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3400);
   }, []);
 

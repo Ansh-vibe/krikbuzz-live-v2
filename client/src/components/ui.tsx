@@ -11,9 +11,9 @@ export function DemoBadge({ text = 'Demo data' }: { text?: string }) {
 
 export function PageHead({ eyebrow, title, sub, demo }: { eyebrow: string; title: string; sub: string; demo?: boolean }) {
   return (
-    <div className="mb-7 max-w-3xl">
+    <div className="mb-9 max-w-3xl border-t-2 pt-5" style={{ borderColor: 'var(--text)' }}>
       <p className="eyebrow">{eyebrow} {demo && <DemoBadge />}</p>
-      <h1 className="mt-2 text-3xl md:text-[2.6rem] font-bold leading-tight tracking-tight">{title}</h1>
+      <h1 className="display mt-2 text-4xl md:text-[3.2rem] font-bold leading-[1.04]">{title}</h1>
       <p className="muted mt-2 text-[1.02rem]">{sub}</p>
     </div>
   );
@@ -34,7 +34,7 @@ export function TeamBadge({ teamId, size = 40 }: { teamId: string; size?: number
   if (!t) return null;
   return (
     <span className="team-badge" aria-hidden="true"
-      style={{ width: size, height: size, background: `linear-gradient(135deg, ${t.colors[0]}, ${t.colors[1]})` }}>
+      style={{ width: size, height: size, background: t.colors[0] }}>
       {t.short}
     </span>
   );

@@ -142,9 +142,9 @@ export function WinProbability({ sb }: { sb: Scoreboard }) {
       <div className="flex justify-between text-sm font-semibold mb-2">
         <span>{label}</span><span>{pct}%</span>
       </div>
-      <div className="h-3.5 rounded-full overflow-hidden flex" style={{ background: 'var(--sky-soft)' }} role="img"
+      <div className="h-3 overflow-hidden flex" style={{ borderRadius: 4, background: 'var(--sky-soft)' }} role="img"
         aria-label={`Model estimate: ${label} ${pct} percent`}>
-        <div className="h-full transition-all duration-700" style={{ width: `${pct}%`, background: 'linear-gradient(90deg, var(--green), var(--lime))' }} />
+        <div className="h-full transition-all duration-700" style={{ width: `${pct}%`, background: 'var(--lime)' }} />
       </div>
       <p className="muted text-xs mt-2">Model estimate from run rate, wickets and balls left — not a prediction guarantee.</p>
     </div>
